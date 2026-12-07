@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PQ 관리</title>
+<meta name="theme-color" content="#16325c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PQ관리"></head>
+<body style="margin:0;background:#f4f6f9"><p id="l" style="font-family:'Malgun Gothic',sans-serif;color:#6b7785;text-align:center;margin-top:30vh">PQ 관리 불러오는 중…</p>
+<script>
+/* 화면 본문은 서버(구글)에서 받아 와요. 화면을 고쳐도 이 파일은 그대로 둬요. */
+(function load(n){
+  fetch("https://script.google.com/macros/s/AKfycbzHxP2Hb6hymOHX_hUU401p2KuXgvxOV6evxh0A2ZBdqkRs07GdA2N3ArgEq7Ub97Ro/exec", { method: "POST", body: JSON.stringify({ page: "pq" }) })
+    .then(function(r){ return r.text(); })
+    .then(function(t){ if (t.length < 1000) throw new Error("empty"); document.open(); document.write(t); document.close(); })
+    .catch(function(){ if (n < 2) return setTimeout(function(){ load(n + 1); }, 1500); document.getElementById("l").textContent = "불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요."; });
+})(0);
+</script></body></html>
